@@ -1,0 +1,74 @@
+menu "ESP LCD ST7305 Configuration"
+
+    choice LCD_ST7305_ORIENTATION
+        prompt "Display orientation"
+        default LCD_ST7305_ORIENTATION_LANDSCAPE
+        help
+            Select the display orientation.
+            Landscape: 400×300 pixels
+            Portrait: 300×400 pixels
+
+        config LCD_ST7305_ORIENTATION_LANDSCAPE
+            bool "Landscape (400×300)"
+            help
+                Display in landscape mode: 400 pixels wide × 300 pixels tall.
+
+        config LCD_ST7305_ORIENTATION_PORTRAIT
+            bool "Portrait (300×400)"
+            help
+                Display in portrait mode: 300 pixels wide × 400 pixels tall.
+
+    endchoice
+
+    config LCD_ST7305_WIDTH
+        int
+        default 400 if LCD_ST7305_ORIENTATION_LANDSCAPE
+        default 300 if LCD_ST7305_ORIENTATION_PORTRAIT
+
+    config LCD_ST7305_HEIGHT
+        int
+        default 300 if LCD_ST7305_ORIENTATION_LANDSCAPE
+        default 400 if LCD_ST7305_ORIENTATION_PORTRAIT
+
+    config LCD_ST7305_ENABLE_DEBUG_LOG
+        bool "Enable debug log output"
+        default n
+        help
+            Enable debug log output for ST7305 driver.
+
+    choice LCD_ST7305_ALGORITHM_OPTIMIZATION
+        prompt "Pixel addressing algorithm optimization"
+        default LCD_ST7305_ALGORITHM_3
+        help
+            Select the algorithm for converting pixels to ST7305 format.
+            Algorithm 1: Division/modulo (slowest, no extra memory)
+            Algorithm 2: Bit shifts (faster, no extra memory)
+            Algorithm 3: Lookup tables (fastest, uses 360KB SPIRAM)
+
+        config LCD_ST7305_ALGORITHM_1
+            bool "Algorithm 1: Division/Modulo"
+            help
+                Use division and modulo operations for pixel addressing.
+                Slowest but uses no extra memory.
+
+        config LCD_ST7305_ALGORITHM_2
+            bool "Algorithm 2: Bit Shifts"
+            help
+                Use bit shift operations for pixel addressing.
+                Faster than Algorithm 1, no extra memory required.
+
+        config LCD_ST7305_ALGORITHM_3
+            bool "Algorithm 3: Lookup Tables"
+            help
+                Pre-compute all pixel addresses in lookup tables (360KB SPIRAM).
+                Fastest option, eliminates all address calculations during drawing.
+
+    endchoice
+
+    config LCD_ST7305_ALGORITHM_OPTIMIZATION
+        int
+        default 1 if LCD_ST7305_ALGORITHM_1
+        default 2 if LCD_ST7305_ALGORITHM_2
+        default 3 if LCD_ST7305_ALGORITHM_3
+
+endmenu

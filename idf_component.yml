@@ -1,0 +1,6 @@
+version: "1.0.0"
+description: ESP-IDF driver for ST7305 controller - Tested on Waveshare 4.2" RLCD displays (400×300/300×400, 1bpp monochrome)
+url: https://github.com/ngttai/esp_lcd_st7305
+dependencies:
+  idf:
+    version: ">=5.0"
